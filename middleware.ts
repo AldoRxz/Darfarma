@@ -7,7 +7,9 @@ export async function middleware(req: NextRequest) {
 
     // Protect /admin routes — only admins
     if (pathname.startsWith("/admin")) {
-        const token = await getToken({ req, secret: process.env.AUTH_SECRET })
+        // Over HTTPS, Auth.js names the session cookie with the __Secure- prefix
+        const secureCookie = req.nextUrl.protocol === "https:"
+        const token = await getToken({ req, secret: process.env.AUTH_SECRET, secureCookie })
 
         if (!token) {
             return NextResponse.redirect(new URL("/login", req.url))
