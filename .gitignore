@@ -15,3 +15,6 @@ Thumbs.db
 
 # Prisma
 /lib/generated/prisma
+
+# tamaños de foto generados por scripts/build-images.mjs
+/public/img/
